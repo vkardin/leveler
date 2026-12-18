@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/project-banner.svg" alt="Leveler by vkardin" width="100%"></p>
+<p align="center"><img src=".github/assets/banner-ru.png" alt="Leveler: Диалоги слышно, взрывы не оглушают" width="100%"></p>
 
 <h1 align="center">Leveler</h1>
 
