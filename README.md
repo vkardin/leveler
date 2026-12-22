@@ -57,6 +57,14 @@ Netflix, Disney+, Prime Video and other services with DRM protection do not let 
 - Search, edit and copy site profiles. Backups include background-tab audio focus settings.
 - Debounced profile writes finish in the background even if the popup closes immediately. Invalid extension runtimes exit before audio takeover.
 
+## Questions
+
+**Voices are too quiet and the action is too loud. What do I press?**<br>
+Choose the “Louder dialogue” preset. For watching at night take “Night mode”: it evens out the sound more strongly. That is enough, the other controls are optional.
+
+**Can it make a quiet video louder than 100%?**<br>
+Yes, up to 400%. A limiter at the output keeps the boosted sound from clipping.
+
 ## Repository
 
 | Folder | What is inside |
