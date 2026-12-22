@@ -21,6 +21,51 @@
 
   <div class="status" id="status"><i></i><span id="statusText"></span></div>
 
+  <section class="card" id="levelCard">
+    <div class="row">
+      <label for="level" data-i18n="p_level"></label>
+      <output id="levelOut"></output>
+    </div>
+    <input type="range" id="level" min="0" max="100" step="1">
+    <div class="hint" data-i18n="p_level_hint"></div>
+    <div class="meters" id="meters">
+      <div class="meter"><span data-i18n="m_before"></span><b><i id="mPre"></i></b></div>
+      <div class="meter"><span data-i18n="m_after"></span><b><i id="mPost"></i></b></div>
+    </div>
+    <div class="hint mono" id="levelInfo"></div>
+    <label class="hint" for="meterSource" data-i18n="p_meter_source"></label><select id="meterSource"></select>
+    <div class="meter-readout"><span data-i18n="p_reduction"></span><output id="reduction">0 dB</output></div>
+    <div class="meter-readout"><span data-i18n="p_limiting"></span><output id="limiting">0 dB</output></div>
+  </section>
+
+  <section class="card" id="presetCard">
+    <div class="row">
+      <label for="preset" data-i18n="p_preset"></label>
+      <span class="scope"><span id="scope"></span><em id="modified" data-i18n="p_modified" hidden></em></span>
+    </div>
+    <div class="preset-row">
+      <select id="preset"></select>
+      <button type="button" class="icon" id="saveAs" data-i18n-title="p_save_as">+</button>
+      <button type="button" class="icon" id="rename" data-i18n-title="p_rename">&#9998;</button>
+      <button type="button" class="icon" id="remove" data-i18n-title="p_delete">&#10005;</button>
+    </div>
+    <form class="name-form" id="nameForm" hidden>
+      <input type="text" id="nameInput" maxlength="40" autocomplete="off" required>
+      <button type="submit" class="btn primary" data-i18n="p_ok"></button>
+      <button type="button" class="btn" id="nameCancel" data-i18n="p_cancel"></button>
+    </form>
+    <div class="confirm" id="confirm" hidden>
+      <span id="confirmText"></span>
+      <button type="button" class="btn danger" id="confirmYes" data-i18n="p_delete"></button>
+      <button type="button" class="btn" id="confirmNo" data-i18n="p_cancel"></button>
+    </div>
+    <div class="site-actions" id="siteActions">
+      <button type="button" class="link" id="makeDefault" data-i18n="p_make_default"></button>
+      <button type="button" class="link" id="resetSite" data-i18n="p_reset_site"></button>
+      <span class="done" id="siteDone" data-i18n="p_done" hidden></span>
+    </div>
+  </section>
+
   <section class="card quick">
     <div class="row"><label for="siteEnabled" data-i18n="p_site_enabled"></label><label class="switch small"><input id="siteEnabled" type="checkbox"><span></span></label></div>
     <button class="btn" id="compare" aria-pressed="false" data-i18n="p_compare"></button>
@@ -69,51 +114,6 @@
     </div>
   </section>
 
-  <section class="card" id="presetCard">
-    <div class="row">
-      <label for="preset" data-i18n="p_preset"></label>
-      <span class="scope"><span id="scope"></span><em id="modified" data-i18n="p_modified" hidden></em></span>
-    </div>
-    <div class="preset-row">
-      <select id="preset"></select>
-      <button type="button" class="icon" id="saveAs" data-i18n-title="p_save_as">+</button>
-      <button type="button" class="icon" id="rename" data-i18n-title="p_rename">&#9998;</button>
-      <button type="button" class="icon" id="remove" data-i18n-title="p_delete">&#10005;</button>
-    </div>
-    <form class="name-form" id="nameForm" hidden>
-      <input type="text" id="nameInput" maxlength="40" autocomplete="off" required>
-      <button type="submit" class="btn primary" data-i18n="p_ok"></button>
-      <button type="button" class="btn" id="nameCancel" data-i18n="p_cancel"></button>
-    </form>
-    <div class="confirm" id="confirm" hidden>
-      <span id="confirmText"></span>
-      <button type="button" class="btn danger" id="confirmYes" data-i18n="p_delete"></button>
-      <button type="button" class="btn" id="confirmNo" data-i18n="p_cancel"></button>
-    </div>
-    <div class="site-actions" id="siteActions">
-      <button type="button" class="link" id="makeDefault" data-i18n="p_make_default"></button>
-      <button type="button" class="link" id="resetSite" data-i18n="p_reset_site"></button>
-      <span class="done" id="siteDone" data-i18n="p_done" hidden></span>
-    </div>
-  </section>
-
-  <section class="card" id="levelCard">
-    <div class="row">
-      <label for="level" data-i18n="p_level"></label>
-      <output id="levelOut"></output>
-    </div>
-    <input type="range" id="level" min="0" max="100" step="1">
-    <div class="hint" data-i18n="p_level_hint"></div>
-    <div class="meters" id="meters">
-      <div class="meter"><span data-i18n="m_before"></span><b><i id="mPre"></i></b></div>
-      <div class="meter"><span data-i18n="m_after"></span><b><i id="mPost"></i></b></div>
-    </div>
-    <div class="hint mono" id="levelInfo"></div>
-    <label class="hint" for="meterSource" data-i18n="p_meter_source"></label><select id="meterSource"></select>
-    <div class="meter-readout"><span data-i18n="p_reduction"></span><output id="reduction">0 dB</output></div>
-    <div class="meter-readout"><span data-i18n="p_limiting"></span><output id="limiting">0 dB</output></div>
-  </section>
-
   <details class="card fold" id="compCard">
     <summary data-i18n="p_compressor"></summary>
     <div class="sliders" id="compSliders"></div>
@@ -139,10 +139,9 @@
   <div class="card reset-actions">
     <button class="btn" id="restorePreset" data-i18n="p_restore_preset"></button><button class="btn" id="resetEq" data-i18n="p_reset_eq"></button><button class="btn" id="resetStereo" data-i18n="p_reset_stereo"></button><button class="btn" id="undo" data-i18n="p_undo" disabled></button>
   </div>
-  <button type="button" class="card settings-entry" id="openOptions"><span data-i18n="p_btn_options"></span><span aria-hidden="true">↗</span></button>
+  <button type="button" class="card settings-entry" id="openOptions"><span data-i18n="p_btn_options"></span></button>
   <nav class="popup-links">
     <button type="button" id="openSite" data-i18n="p_btn_site"></button>
-    <span aria-hidden="true">·</span>
     <button type="button" id="openDonate" data-i18n="p_btn_donate"></button>
   </nav>
   <footer>
