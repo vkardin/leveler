@@ -40,6 +40,22 @@ const ROUTES = {
   '/': page(`<video id="v" src="/t.wav" width="480" height="270" style="background:#000"></video>
     <iframe id="f" src="http://127.0.0.1:${A}/frame" width="300" height="60" style="border:0"></iframe>`),
   '/frame': page('<audio id="a" src="/t.wav" controls></audio>'),
+  // Плееры из веб-компонентов: открытый, закрытый и появившийся позже вложенный shadow root
+  '/shadow': page(`<x-open></x-open><x-closed></x-closed><x-late></x-late>
+    <script>
+      window.els = {};
+      const make = (name, mode, ms, nested) => customElements.define(name, class extends HTMLElement {
+        connectedCallback() {
+          let root = this.attachShadow({ mode });
+          if (nested) { root.innerHTML = '<x-inner></x-inner>'; root = root.firstChild.attachShadow({ mode }); }
+          setTimeout(() => {
+            root.innerHTML = '<video src="/t.wav" width="200" height="100" loop></video>';
+            window.els[name] = root.firstChild;
+          }, ms);
+        }
+      });
+      make('x-open', 'open', 0); make('x-closed', 'closed', 0); make('x-late', 'open', 2000, true);
+    </script>`),
   '/cors': page(`<video id="v" src="http://127.0.0.1:${B}/t.wav" width="480" height="270"></video>`),
   '/redirect': page('<video id="v" src="/redir.wav" width="480" height="270"></video>'),
   // Имитация трансляции: зритель отстал на 10 с (5 сегментов в буфере), дальше сегмент
@@ -581,6 +597,18 @@ const CHANNELS = (ms) => `(async () => {
     await pc.close();
 
     // ── 6. тишина после подключения (редирект на чужой origin) ──
+    // веб-компоненты: видео внутри shadow root
+    const ps = await ctx.newPage();
+    await ps.goto(`http://localhost:${A}/shadow`);
+    await ps.mouse.click(700, 400);
+    await sleep(5500);
+    await ps.evaluate(() => Promise.all(Object.values(window.els).map((v) => v.play())));
+    await sleep(1200);
+    const isoS = await isolated(ps);
+    const inShadow = await isoS('__leveler.status()');
+    ok(inShadow.found === 3 && inShadow.processed === 3, 'видео в открытом, закрытом и вложенном shadow root найдены и подключены', inShadow);
+    await ps.close();
+
     const pr = await ctx.newPage();
     await pr.goto(`http://localhost:${A}/redirect`);
     await sleep(400);

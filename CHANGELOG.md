@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- Works with players built as web components, for example on Reddit: Leveler did not see the video there, so neither leveling nor speed applied
+
 ## 1.6.0
 
 - New look for the popup and the settings page: Leveler's own green, larger type, fewer frames

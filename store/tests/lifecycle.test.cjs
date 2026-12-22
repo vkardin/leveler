@@ -16,6 +16,7 @@ function page({ ctx = null } = {}) {
   Object.assign(media, { paused: true, volume: 1, muted: false, playbackRate: 1, readyState: 0, isConnected: true });
   const document = new EventTarget();
   document.querySelectorAll = () => [media];
+  document.createTreeWalker = () => ({ nextNode: () => null });
   document.visibilityState = 'visible';
   const window = new EventTarget();
   window.top = window;
@@ -27,7 +28,7 @@ function page({ ctx = null } = {}) {
   } };
   const context = vm.createContext({ self: {}, window, document, chrome, Event, AbortController, queueMicrotask,
     HTMLVideoElement: class {}, HTMLMediaElement: { [Symbol.hasInstance]: el => el === media },
-    location: { hostname: 'example.com' }, URL, setTimeout, clearTimeout, setInterval, clearInterval,
+    location: { hostname: 'example.com' }, NodeFilter: { SHOW_ELEMENT: 1 }, performance, URL, setTimeout, clearTimeout, setInterval: (f, ms) => setInterval(f, ms).unref(), clearInterval,
     MutationObserver: class { observe() {} disconnect() {} },
   });
   const inject = () => { for (const src of sources) vm.runInContext(src, context); };

@@ -122,11 +122,68 @@
 
   const mo = new MutationObserver((list) => {
     for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1) scan(n);
+    dirty = true;
   });
+
+  // Плееры внутри shadow root (Reddit и другие веб-компоненты). События play оттуда наружу не выходят,
+  // а сам shadow root часто появляется уже после вставки элемента, поэтому страница обходится отдельно:
+  // только если DOM менялся, порциями по ~6 мс в простое, чтобы большие страницы не подтормаживали.
+  let dirty = true;
+  let scanning = false;
+  const watchedRoots = new WeakSet();
+  const later = (f) => (self.requestIdleCallback ? self.requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 30));
+
+  function shadowOf(el) {
+    if (el.shadowRoot || !el.localName.includes('-')) return el.shadowRoot;
+    try {   // закрытый shadow root видно только скриптам расширений
+      return (typeof el.openOrClosedShadowRoot !== 'undefined' ? el.openOrClosedShadowRoot : chrome.dom && chrome.dom.openOrClosedShadowRoot(el)) || null;
+    } catch (e) { return null; }
+  }
+
+  function watch(root) {
+    if (watchedRoots.has(root)) return;
+    watchedRoots.add(root);
+    mo.observe(root, { childList: true, subtree: true });
+    root.addEventListener('play', onPlayEvent, { capture: true, signal });
+    root.addEventListener('playing', onPlayingEvent, { capture: true, signal });
+    root.querySelectorAll('video, audio').forEach((el) => {
+      const known = media.has(el);
+      track(el);
+      if (!known && !el.paused) { onPlay(el); startLive(); reportFocus(false); }
+    });
+  }
+
+  function deepScan() {
+    if (scanning || !dirty || document.hidden || signal.aborted) return;
+    scanning = true;
+    dirty = false;
+    const queue = [[document, 0]];
+    let walker = null, depth = 0, count = 0;
+    const pump = () => {
+      if (signal.aborted) return;
+      const t0 = performance.now();
+      for (;;) {
+        if (!walker) {
+          const next = queue.shift();
+          if (!next) { scanning = false; return; }
+          depth = next[1];
+          walker = document.createTreeWalker(next[0], NodeFilter.SHOW_ELEMENT);
+        }
+        const el = walker.nextNode();
+        if (!el) { walker = null; continue; }
+        const root = shadowOf(el);
+        if (root) { watch(root); if (depth < 6) queue.push([root, depth + 1]); }
+        if ((++count & 255) === 0 && performance.now() - t0 > 6) { later(pump); return; }
+      }
+    };
+    pump();
+  }
+  const deepTimer = setInterval(deepScan, 1500);
   mo.observe(document.documentElement || document, { childList: true, subtree: true });
   scan(document);
   // уже играющие (например, после обновления расширения) — подключаем сразу
   for (const el of media) if (!el.paused) queueMicrotask(() => onPlay(el));
+  queueMicrotask(deepScan);
 
   // Первое действие пользователя на странице разрешает запустить AudioContext.
   // ───────── горячие клавиши: скорость ─────────
@@ -869,6 +926,7 @@
     window.removeEventListener('keydown', onKey, true);
     window.removeEventListener('pagehide', onPageHide);
     mo.disconnect();
+    clearInterval(deepTimer);
     clearTimeout(compareTimer); compareOriginal = false;
     // после обновления фоновый скрипт начинает с чистого листа: приглушение не должно остаться
     unduckAll();
