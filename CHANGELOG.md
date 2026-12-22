@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+
+- New look for the popup and the settings page: Leveler's own green, larger type, fewer frames
+- The top of the popup draws the sound itself: the uneven wave as it comes in and the even one Leveler makes of it. The leveling slider changes it as you drag
+
 ## 1.5.1
 
 - Require valid speed and volume fields in the site profile editor; preserve fractional speeds and integer volume values
