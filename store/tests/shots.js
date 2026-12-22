@@ -46,6 +46,7 @@ const T = {
   }
 };
 
+const FONT_DIR = 'shared/ui-fonts';
 const PORT = 8731;
 const PAGE = `<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
 <video id="v" src="/t.wav" loop style="position:fixed;left:0;top:0;width:10px;height:10px;opacity:0"></video>
@@ -69,16 +70,20 @@ const scene = (sub, speed) => `
   <div class="bar"><span></span></div>
 </div>`;
 
+const font = (file) => 'data:font/woff2;base64,' + fs.readFileSync(path.join(EXT, FONT_DIR, file)).toString('base64');
+const FONTS = ['geologica', 'onest'].flatMap((n) => [['cyrillic', 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116'], ['latin', 'U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212']]
+  .map(([set, range]) => `@font-face{font-family:${n[0].toUpperCase() + n.slice(1)};font-weight:100 900;src:url(${font(`${n}-${set}.woff2`)}) format('woff2');unicode-range:${range}}`)).join('\n');
+
 const STYLE = `
+${FONTS}
 * { box-sizing: border-box; margin: 0; }
-body { width: 1280px; height: 800px; overflow: hidden; font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  background: radial-gradient(1200px 700px at 85% 20%, #12382a 0%, #0b0d10 55%) #0b0d10; color: #eef1f4; }
-.top { position: absolute; left: 72px; top: 64px; width: 600px; }
-.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; color: #9fe8c6; margin-bottom: 26px; }
+body { width: 1280px; height: 800px; overflow: hidden; font-family: Onest, sans-serif; background: #06281c; color: #dcfff0; }
+.top { position: absolute; left: 72px; top: 64px; width: 640px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 700 22px Geologica, sans-serif; margin-bottom: 26px; }
 .brand img { width: 40px; height: 40px; }
-h1 { font-size: 46px; line-height: 1.12; letter-spacing: -.02em; font-weight: 700; margin-bottom: 18px; }
-p { font-size: 21px; line-height: 1.45; color: #a9b2bc; }
-.scene { position: absolute; left: 72px; top: 350px; width: 640px; height: 360px; border-radius: 18px; overflow: hidden;
+h1 { font: 800 46px/1.1 Geologica, sans-serif; letter-spacing: -.03em; margin-bottom: 18px; color: #1fd58a; }
+p { font-size: 21px; line-height: 1.45; }
+.scene { position: absolute; left: 72px; top: 350px; width: 640px; height: 360px; border-radius: 6px; overflow: hidden;
   box-shadow: 0 30px 80px rgba(0,0,0,.55); background: #05070c; }
 .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0d1b3a 0%, #24315e 45%, #c46a4a 78%, #2a1a24 100%); }
 .moon { position: absolute; right: 90px; top: 50px; width: 54px; height: 54px; border-radius: 50%; background: #f6e7c8; box-shadow: 0 0 60px 20px rgba(246,231,200,.25); }
@@ -90,11 +95,11 @@ p { font-size: 21px; line-height: 1.45; color: #a9b2bc; }
   text-shadow: 0 2px 6px #000, 0 0 2px #000; }
 .speed { position: absolute; left: 22px; top: 22px; font-size: 26px; font-weight: 600; background: rgba(0,0,0,.62); padding: 10px 16px; border-radius: 10px; }
 .bar { position: absolute; left: 20px; right: 20px; bottom: 18px; height: 4px; background: rgba(255,255,255,.25); border-radius: 2px; }
-.bar span { display: block; width: 38%; height: 100%; background: #3ddc97; border-radius: 2px; }
-.popup { position: absolute; right: 72px; top: 56px; width: 360px; height: 688px; border-radius: 16px; overflow: hidden;
-  box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06); background: #0b0d10; }
-.popup img { width: 360px; display: block; }
-.wide { position: absolute; left: 72px; top: 330px; width: 1136px; height: 410px; border-radius: 18px; overflow: hidden;
+.bar span { display: block; width: 38%; height: 100%; background: #1fd58a; border-radius: 2px; }
+.popup { position: absolute; right: 72px; top: 56px; width: 370px; height: 688px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06); background: #06281c; }
+.popup img { width: 370px; display: block; }
+.wide { position: absolute; left: 72px; top: 330px; width: 1136px; height: 410px; border-radius: 6px; overflow: hidden;
   box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06); }
 .wide img { width: 1136px; display: block; }
 .keys { position: absolute; left: 72px; top: 730px; display: flex; gap: 10px; }
@@ -151,21 +156,28 @@ function frame({ title, text, popup, offset = 0, sceneHtml = '', wide = null, ke
     const tabId = await got;
 
     const pop = await ctx.newPage();
-    await pop.setViewportSize({ width: 320, height: 600 });
+    await pop.setViewportSize({ width: 370, height: 600 });
     const shots = {};
     const shotPopup = async (name, prep) => {
       await pop.goto(`chrome-extension://${extId}/popup/popup.html?tab=${tabId}`);
       await sleep(1600);
       if (prep) await prep();
-      await sleep(700);
+      await sleep(name === 'main' ? 6000 : 700);   // волна должна заполниться
       shots[name] = path.join(tmp, `${lang}-${name}.png`);
       await pop.screenshot({ path: shots[name], fullPage: true });
     };
+    const offsets = {};
+    const topOf = (sel) => pop.evaluate((q) => Math.round(document.querySelector(q).getBoundingClientRect().top + scrollY), sel);
     await shotPopup('main');
     await shotPopup('comp', async () => {
       await pop.click('#compCard summary');
       await pop.click('#eqCard summary');
     });
+    offsets.comp = await topOf('#compCard');
+    await shotPopup('speed', async () => {
+      if (!(await pop.evaluate(() => document.querySelector('#speedCard').open))) await pop.click('#speedCard summary');
+    });
+    offsets.speed = await topOf('#speedCard');
     await ext.setViewportSize({ width: 1136, height: 820 });
     await ext.reload();
     await sleep(500);
@@ -183,8 +195,8 @@ function frame({ title, text, popup, offset = 0, sceneHtml = '', wide = null, ke
     fs.mkdirSync(out, { recursive: true });
     const frames = [
       ['1_presets', frame({ title: L.s1[0], text: L.s1[1], popup: b64(shots.main), sceneHtml: scene(L.sub) })],
-      ['2_compressor', frame({ title: L.s2[0], text: L.s2[1], popup: b64(shots.comp), offset: 330, sceneHtml: scene(L.sub) })],
-      ['3_speed', frame({ title: L.s3[0], text: L.s3[1], popup: b64(shots.main), sceneHtml: scene(L.sub, '1.25×'), keys: true })],
+      ['2_compressor', frame({ title: L.s2[0], text: L.s2[1], popup: b64(shots.comp), offset: offsets.comp, sceneHtml: scene(L.sub) })],
+      ['3_speed', frame({ title: L.s3[0], text: L.s3[1], popup: b64(shots.speed), offset: offsets.speed, sceneHtml: scene(L.sub, '1.25×'), keys: true })],
       ['4_settings', frame({ title: L.s4[0], text: L.s4[1], wide: b64(shots.options) })]
     ];
     for (const [name, html] of frames) {
@@ -198,18 +210,18 @@ function frame({ title, text, popup, offset = 0, sceneHtml = '', wide = null, ke
     fs.copyFileSync(path.join(out, '3_speed.png'), path.join(ROOT, `docs/img/speed-${lang}.png`));
     if (lang === 'en') {
       const tile = await b.newPage({ viewport: { width: 440, height: 280 } });
-      await tile.setContent(`<!doctype html><meta charset="utf-8"><style>
-        body{margin:0;width:440px;height:280px;display:grid;place-items:center;font-family:Inter,"Segoe UI",system-ui,sans-serif;
-        background:radial-gradient(400px 260px at 80% 10%,#12382a,#0b0d10 70%) #0b0d10;color:#eef1f4;text-align:center}
-        img{width:84px;height:84px} h1{font-size:34px;margin:12px 0 4px} p{margin:0;color:#9fe8c6;font-size:17px}</style>
+      await tile.setContent(`<!doctype html><meta charset="utf-8"><style>${FONTS}
+        body{margin:0;width:440px;height:280px;display:grid;place-items:center;font-family:Onest,sans-serif;
+        background:#06281c;color:#dcfff0;text-align:center}
+        img{width:84px;height:84px} h1{font:800 34px Geologica;margin:12px 0 4px} p{margin:0;color:#1fd58a;font-size:17px}</style>
         <div><img src="${logo}"><h1>Leveler</h1><p>${L.tile}</p></div>`);
       fs.mkdirSync(path.join(ROOT, 'store/promo'), { recursive: true });
       await tile.screenshot({ path: path.join(ROOT, 'store/promo/tile_440x280.png') });
       const opera = await b.newPage({ viewport: { width: 300, height: 188 } });
-      await opera.setContent(`<!doctype html><meta charset="utf-8"><style>
-        body{margin:0;width:300px;height:188px;display:grid;place-items:center;font-family:Inter,"Segoe UI",system-ui,sans-serif;
-        background:radial-gradient(280px 180px at 80% 10%,#12382a,#0b0d10 70%) #0b0d10;color:#eef1f4;text-align:center}
-        img{width:60px;height:60px} h1{font-size:26px;margin:8px 0 3px} p{margin:0;color:#9fe8c6;font-size:13.5px}</style>
+      await opera.setContent(`<!doctype html><meta charset="utf-8"><style>${FONTS}
+        body{margin:0;width:300px;height:188px;display:grid;place-items:center;font-family:Onest,sans-serif;
+        background:#06281c;color:#dcfff0;text-align:center}
+        img{width:60px;height:60px} h1{font:800 26px Geologica;margin:8px 0 3px} p{margin:0;color:#1fd58a;font-size:13.5px}</style>
         <div><img src="${logo}"><h1>Leveler</h1><p>${L.tile}</p></div>`);
       await opera.screenshot({ path: path.join(ROOT, 'store/promo/opera_300x188.png') });
     }
