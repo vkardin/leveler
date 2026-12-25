@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.2
+
+- A sound wave runs along the bottom of the leveling block in the popup
+- Drawn icons for settings, adding, renaming and deleting presets: they look the same on every system
+
 ## 1.6.1
 
 - Works with players built as web components, for example on Reddit: Leveler did not see the video there, so neither leveling nor speed applied

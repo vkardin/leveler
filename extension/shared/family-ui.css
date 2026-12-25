@@ -187,7 +187,7 @@ html[data-theme=cinema] #permBtn{background:var(--signal-ink);color:var(--signal
 html[data-theme=cinema] body:has(>.sticky) .card{margin:0;padding:16px 18px;border-top:1px solid var(--line)}
 html[data-theme=cinema] .stage+.card{border-top:0!important}
 html[data-theme=cinema] :is(h3,summary h3){font-size:17px;font-weight:650}
-html[data-theme=cinema] #presets{margin-inline:-18px;padding-inline:18px}
+html[data-theme=cinema] body:has(>.sticky) #presets{margin-inline:-18px;padding-inline:18px}
 html[data-theme=cinema] .seg button.active,html[data-theme=cinema] .chip.active,html[data-theme=cinema] .seg button.active:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 html[data-theme=cinema] .seg button.active i{border-color:var(--accent-ink)}
 html[data-theme=cinema] .check input{border-radius:4px}
@@ -195,3 +195,37 @@ html[data-theme=cinema] :is(.lbl,.card>.top .lbl){font-size:14px;color:var(--tex
 html[data-theme=cinema] :is(.hint,small){font-size:12.5px;color:var(--muted)}
 html[data-theme=cinema] input[type=range]{height:4px}
 html[data-theme=cinema] input[type=range]::-webkit-slider-thumb{box-shadow:none}
+/* One gap between a hint and the control after it; the LED tile is as tall as its neighbours. */
+html[data-family-app=video-glow] .seg button i.dots{border:0;border-radius:0;background:radial-gradient(circle,currentColor 1.7px,transparent 2.2px) 0 0/25% 50%}
+html[data-theme=cinema] body:has(>.sticky) .seg+.hint{margin-top:8px}
+html[data-theme=cinema] body:has(>.sticky) .check+div:not(:empty){margin-top:16px}
+html[data-theme=cinema] .pctl input[type=checkbox]{border-radius:4px}
+
+/* Snapt settings: text starts on one line, no tiles and no coloured shadows */
+html[data-family-app=snapt] :is(.keys,.feature,.app){padding:0}
+html[data-family-app=snapt] .keys{padding-top:4px}
+html[data-family-app=snapt] main .grid{gap:28px 32px;margin-top:20px}
+@media(min-width:900px){html[data-family-app=snapt] main .grid:has(>.feature){grid-template-columns:repeat(4,1fr)}}
+html[data-family-app=snapt] .feature i{width:28px;height:28px;background:none;color:var(--text);place-items:center start}
+html[data-family-app=snapt] .feature i svg{width:26px;height:26px;stroke-width:1.6}
+html[data-family-app=snapt] .card h3{margin-top:10px}
+html[data-family-app=snapt] .app h3{margin-top:0}
+html[data-family-app=snapt] .app img{box-shadow:none;border-radius:8px}
+html[data-family-app=snapt] .app:hover{transform:none;box-shadow:none}
+html[data-family-app=snapt] .app:hover h3{text-decoration:underline;text-underline-offset:3px}
+html[data-family-app=snapt] .privacy{padding:0;margin-top:28px;border:0;background:none;color:var(--text)}
+html[data-family-app=snapt] .privacy svg{color:inherit}
+
+/* The end of a coloured block is drawn by the program: sound bars, waves, windows. The same drawings are on the sites. */
+html[data-family-app=leveler]{--rim:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 72' preserveAspectRatio='none'%3E%3Cpath fill-rule='nonzero' d='M0 68h960v4h-960zM2 64h8v8h-8zM14 42h8v30h-8zM26 61h8v11h-8zM38 64h8v8h-8zM50 57h8v15h-8zM62 46h8v26h-8zM74 46h8v26h-8zM86 50h8v22h-8zM98 54h8v18h-8zM110 63h8v9h-8zM122 50h8v22h-8zM134 61h8v11h-8zM146 38h8v34h-8zM158 62h8v10h-8zM170 53h8v19h-8zM182 63h8v9h-8zM194 51h8v21h-8zM206 31h8v41h-8zM218 19h8v53h-8zM230 26h8v46h-8zM242 51h8v21h-8zM254 56h8v16h-8zM266 53h8v19h-8zM278 7h8v65h-8zM290 62h8v10h-8zM302 16h8v56h-8zM314 62h8v10h-8zM326 60h8v12h-8zM338 56h8v16h-8zM350 44h8v28h-8zM362 47h8v25h-8zM374 51h8v21h-8zM386 57h8v15h-8zM398 62h8v10h-8zM410 47h8v25h-8zM422 59h8v13h-8zM434 39h8v33h-8zM446 63h8v9h-8zM458 57h8v15h-8zM470 62h8v10h-8zM482 53h8v19h-8zM494 54h8v18h-8zM506 51h8v21h-8zM518 55h8v17h-8zM530 62h8v10h-8zM542 59h8v13h-8zM554 60h8v12h-8zM566 47h8v25h-8zM578 63h8v9h-8zM590 52h8v20h-8zM602 63h8v9h-8zM614 45h8v27h-8zM626 44h8v28h-8zM638 13h8v59h-8zM650 27h8v45h-8zM662 37h8v35h-8zM674 56h8v16h-8zM686 61h8v11h-8zM698 51h8v21h-8zM710 60h8v12h-8zM722 47h8v25h-8zM734 64h8v8h-8zM746 62h8v10h-8zM758 62h8v10h-8zM770 51h8v21h-8zM782 55h8v17h-8zM794 51h8v21h-8zM806 56h8v16h-8zM818 63h8v9h-8zM830 57h8v15h-8zM842 58h8v14h-8zM854 47h8v25h-8zM866 62h8v10h-8zM878 54h8v18h-8zM890 64h8v8h-8zM902 56h8v16h-8zM914 58h8v14h-8zM926 48h8v24h-8zM938 54h8v18h-8zM950 57h8v15h-8z'/%3E%3C/svg%3E")}
+html[data-family-app=snapt]{--rim:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 72' preserveAspectRatio='none'%3E%3Cpath fill-rule='nonzero' d='M0 60h960v12h-960zM24 26h150v46h-150zM34 34v6h6v-6zM46 34v6h6v-6zM204 44h96v28h-96zM214 52v6h6v-6zM226 52v6h6v-6zM330 12h190v60h-190zM340 20v6h6v-6zM352 20v6h6v-6zM550 38h120v34h-120zM560 46v6h6v-6zM572 46v6h6v-6zM700 20h96v52h-96zM710 28v6h6v-6zM722 28v6h6v-6zM826 46h110v26h-110zM836 54v6h6v-6zM848 54v6h6v-6z'/%3E%3C/svg%3E")}
+html[data-family-app=video-drift]{--rim:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 72' preserveAspectRatio='none'%3E%3Cpath fill-rule='nonzero' d='M0 72V40c30 0 30 22 60 22s30 -22 60 -22c30 0 30 18 60 18s30 -18 60 -18c30 0 30 22 60 22s30 -22 60 -22c30 0 30 18 60 18s30 -18 60 -18c30 0 30 22 60 22s30 -22 60 -22c30 0 30 18 60 18s30 -18 60 -18c30 0 30 22 60 22s30 -22 60 -22c30 0 30 18 60 18s30 -18 60 -18V72z'/%3E%3C/svg%3E")}
+html[data-family-app=leveler] #levelCard{position:relative;padding-bottom:46px}
+html[data-family-app=leveler] #levelCard::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;pointer-events:none;background:var(--bg);-webkit-mask:var(--rim) 0 100%/400px 100% repeat-x;mask:var(--rim) 0 100%/400px 100% repeat-x}
+html[data-family-app=video-drift] .foot,html[data-family-app=snapt] body:has(>main>.shot)>footer{position:relative;padding-bottom:50px}
+html[data-family-app=video-drift] .foot::after,html[data-family-app=snapt] body:has(>main>.shot)>footer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;background:var(--signal);opacity:.55;-webkit-mask:var(--rim) 0 100%/453px 100% repeat-x;mask:var(--rim) 0 100%/453px 100% repeat-x}
+html[data-family-app=snapt] body:has(>main>.shot)>footer::after{opacity:.22}
+html[data-family-app=video-drift] .foot::after{background:var(--text);opacity:.2}
+html[data-family-app=video-drift] .foot a,html[data-family-app=video-drift] .foot button,html[data-family-app=snapt] .link{display:inline-flex;align-items:center;min-height:28px}
+html[data-family-app=leveler] .popup-links button{min-height:32px}
+
